@@ -1,0 +1,37 @@
+{% extends 'clients/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 style="color:#1A2B6D;font-weight:700;margin:0;">Clients</h4>
+    <a href="{% url 'client_add' %}" style="background:#1A2B6D;color:white;padding:8px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">+ Add Client</a>
+</div>
+
+{% if clients %}
+<div class="row g-3">
+    {% for client in clients %}
+    <div class="col-md-6">
+        <div class="card border-0 rounded-4 shadow-sm p-4" style="background:#FFFFFF;">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 style="color:#1A2B6D;font-weight:700;margin-bottom:4px;">{{ client.name }}</h6>
+                    {% if client.company %}<p style="color:#6B7280;font-size:13px;margin-bottom:4px;">🏢 {{ client.company }}</p>{% endif %}
+                    {% if client.email %}<p style="color:#6B7280;font-size:13px;margin-bottom:4px;">✉️ {{ client.email }}</p>{% endif %}
+                    {% if client.phone %}<p style="color:#6B7280;font-size:13px;margin-bottom:0;">📞 {{ client.phone }}</p>{% endif %}
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'client_edit' client.pk %}" style="background:#EEF2FF;color:#4338CA;padding:5px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;">Edit</a>
+                    <a href="{% url 'client_delete' client.pk %}" style="background:#FEF2F2;color:#DC2626;padding:5px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600;">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center mt-5">
+    <p style="color:#9CA3AF;font-size:16px;">No clients yet.</p>
+    <a href="{% url 'client_add' %}" style="background:#1A2B6D;color:white;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">+ Add your first client</a>
+</div>
+{% endif %}
+
+{% endblock %}

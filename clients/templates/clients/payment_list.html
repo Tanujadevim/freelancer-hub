@@ -1,0 +1,51 @@
+{% extends 'clients/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 style="color:#1A2B6D;font-weight:700;margin:0;">Payments</h4>
+    <a href="{% url 'payment_add' %}" style="background:#1A2B6D;color:white;padding:8px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">+ Add Payment</a>
+</div>
+
+{% if payments %}
+<div class="card border-0 rounded-4 shadow-sm" style="background:#FFFFFF;">
+    <div class="card-body p-4">
+        <table class="table table-borderless" style="font-size:14px;">
+            <thead>
+                <tr style="color:#9CA3AF;font-size:12px;">
+                    <th>Project</th>
+                    <th>Client</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr style="border-top:1px solid #F3F4F6;">
+                    <td style="color:#1A2B6D;font-weight:600;">{{ payment.project.title }}</td>
+                    <td style="color:#6B7280;">{{ payment.project.client.name }}</td>
+                    <td style="color:#16A34A;font-weight:600;">₹{{ payment.amount }}</td>
+                    <td style="color:#6B7280;">{{ payment.date }}</td>
+                    <td>
+                        {% if payment.status == 'paid' %}
+                            <span style="background:#F0FDF4;color:#16A34A;padding:3px 10px;border-radius:20px;font-size:12px;">Paid</span>
+                        {% elif payment.status == 'partial' %}
+                            <span style="background:#FFF7ED;color:#EA580C;padding:3px 10px;border-radius:20px;font-size:12px;">Partial</span>
+                        {% else %}
+                            <span style="background:#FEF2F2;color:#DC2626;padding:3px 10px;border-radius:20px;font-size:12px;">Unpaid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="text-center mt-5">
+    <p style="color:#9CA3AF;font-size:16px;">No payments yet.</p>
+    <a href="{% url 'payment_add' %}" style="background:#1A2B6D;color:white;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">+ Add first payment</a>
+</div>
+{% endif %}
+
+{% endblock %}

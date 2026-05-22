@@ -1,0 +1,36 @@
+{% extends 'clients/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card border-0 rounded-4 shadow-sm" style="background:#FFFFFF;">
+      <div class="card-body p-5">
+        <h4 style="font-weight:700;color:#1A2B6D;margin-bottom:24px;">{{ title }}</h4>
+        <form method="POST">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label style="font-size:13px;font-weight:600;color:#374151;margin-bottom:5px;display:block;">{{ field.label }}</label>
+              <input
+                type="{{ field.field.widget.input_type }}"
+                name="{{ field.html_name }}"
+                class="form-control rounded-3 {% if field.errors %}is-invalid{% endif %}"
+                {% if field.value %}value="{{ field.value }}"{% endif %}
+                style="padding:10px 14px;font-size:14px;border:1.5px solid #E5E7EB;background:#F9FAFB;"
+              >
+              {% for error in field.errors %}
+                <div class="invalid-feedback">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" style="padding:10px 24px;background:#1A2B6D;color:white;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Save</button>
+            <a href="{% url 'client_list' %}" style="padding:10px 24px;background:#F3F4F6;color:#374151;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

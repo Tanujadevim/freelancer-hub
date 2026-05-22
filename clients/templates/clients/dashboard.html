@@ -1,0 +1,77 @@
+{% extends 'clients/base.html' %}
+{% block content %}
+
+<div class="mb-4">
+    <h4 style="color:#1A2B6D;font-weight:700;">Dashboard</h4>
+    <p style="color:#6B7280;font-size:14px;">Welcome back, {{ user.username }}</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 rounded-4 shadow-sm p-3" style="background:#1A2B6D;">
+            <p style="color:#A5B4FC;font-size:13px;margin-bottom:4px;">Total Clients</p>
+            <h3 style="color:#FFFFFF;font-weight:700;margin:0;">{{ total_clients }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 rounded-4 shadow-sm p-3" style="background:#FFFFFF;">
+            <p style="color:#6B7280;font-size:13px;margin-bottom:4px;">Active Projects</p>
+            <h3 style="color:#1A2B6D;font-weight:700;margin:0;">{{ active_projects }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 rounded-4 shadow-sm p-3" style="background:#FFFFFF;">
+            <p style="color:#6B7280;font-size:13px;margin-bottom:4px;">Total Earned</p>
+            <h3 style="color:#16A34A;font-weight:700;margin:0;">₹{{ total_earned }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 rounded-4 shadow-sm p-3" style="background:#FFFFFF;">
+            <p style="color:#6B7280;font-size:13px;margin-bottom:4px;">Unpaid Amount</p>
+            <h3 style="color:#DC2626;font-weight:700;margin:0;">₹{{ total_unpaid }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 rounded-4 shadow-sm" style="background:#FFFFFF;">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 style="color:#1A2B6D;font-weight:700;margin:0;">Recent Projects</h6>
+            <a href="{% url 'project_add' %}" style="background:#1A2B6D;color:white;padding:6px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;">+ Add Project</a>
+        </div>
+        {% if recent_projects %}
+        <table class="table table-borderless" style="font-size:14px;">
+            <thead>
+                <tr style="color:#9CA3AF;font-size:12px;">
+                    <th>Project</th>
+                    <th>Client</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in recent_projects %}
+                <tr style="border-top:1px solid #F3F4F6;">
+                    <td style="color:#1A2B6D;font-weight:600;">{{ project.title }}</td>
+                    <td style="color:#6B7280;">{{ project.client.name }}</td>
+                    <td style="color:#6B7280;">{{ project.deadline }}</td>
+                    <td>
+                        {% if project.status == 'inprogress' %}
+                            <span style="background:#EEF2FF;color:#4338CA;padding:3px 10px;border-radius:20px;font-size:12px;">In Progress</span>
+                        {% elif project.status == 'completed' %}
+                            <span style="background:#F0FDF4;color:#16A34A;padding:3px 10px;border-radius:20px;font-size:12px;">Completed</span>
+                        {% else %}
+                            <span style="background:#FFF7ED;color:#EA580C;padding:3px 10px;border-radius:20px;font-size:12px;">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#9CA3AF;font-size:14px;text-align:center;padding:20px 0;">No projects yet. <a href="{% url 'project_add' %}" style="color:#1A2B6D;font-weight:600;">Add your first project</a></p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
